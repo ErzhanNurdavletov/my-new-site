@@ -1,0 +1,43 @@
+/* Сброс небольших стилей */
+* {box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+/* Контейне*/
+.container {max-width: 1000px; margin: 0 auto; padding: 20px;}
+
+/* Хедер */
+.site-header {background: #ffffff; border-bottom: 1px solid #eee;}
+.header-inner {display:flex; align-items:center; justify-content:space-between;}
+.logo {font-weight:700; font-size:20px;}
+.main-nav .nav-link {margin-left:16px; text-decoration:none; color:#333; padding:12px 6px; border-radius:6px;}
+.main-nav .nav-link.active {background:#f0f4ff; color:#0b63d6;}
+
+/* Hero */
+.hero {text-align:center; padding:40px 0;}
+.hero h1 {font-size:28px; margin-bottom:8px;}
+.lead {color:#555;}
+
+/* Карточки */
+.cards {display:flex; gap:20px; margin-top:20px; flex-wrap:wrap;}
+.card {flex:1 1 300px; border:1px solid #e6e6e6; padding:18px; border-radius:10px; background:#fff; box-shadow: 0 1px 3px rgba(0,0,0,0.03);}
+.card h2 {margin-bottom:8px;}
+.btn {display:inline-block; margin-top:10px; text-decoration:none; padding:8px 12px; border-radius:6px; border:1px solid #0b63d6; color:#0b63d6;}
+
+/* About layout */
+.about-box {display:flex; gap:20px; margin-top:14px; align-items:flex-start; flex-wrap:wrap;}
+.about-image-placeholder {width:220px; height:150px; border:1px dashed #ccc; display:flex; align-items:center; justify-content:center; color:#888;}
+.about-text {flex:1;}
+
+/* Partners */
+.partners-list {display:flex; flex-direction:column; gap:12px; margin-top:14px;}
+.partner-card {display:flex; gap:12px; align-items:center; border:1px solid #eee; padding:12px; border-radius:8px;}
+.partner-logo {width:80px; height:56px; background:#f6f6f6; display:flex; align-items:center; justify-content:center; color:#777;}
+
+/* Footer */
+.site-footer {padding:14px 0; margin-top:30px; text-align:center; color:#888; font-size:14px; border-top:1px solid #f0f0f0;}
+
+/* Адаптив */
+@media (max-width:700px){
+  .header-inner {flex-direction:column; gap:12px;}
+  .cards {flex-direction:column;}
+  .about-box {flex-direction:column;}
+}
