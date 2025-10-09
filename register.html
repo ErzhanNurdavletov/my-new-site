@@ -3,20 +3,16 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Регистрация</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Регистрация — MyCompany</title>
+    <link rel="stylesheet" href="css/styles.css" />
     <script defer src="js/auth.js"></script>
 </head>
 <body>
-<div class="container">
-    <h1>Регистрация</h1>
+<div class="auth-container">
+    <h2>Регистрация</h2>
     <form id="register-form">
-        <label>Email:</label><br>
-        <input type="email" id="register-email" required><br><br>
-
-        <label>Пароль:</label><br>
-        <input type="password" id="register-password" required><br><br>
-
+        <input type="email" id="reg-email" placeholder="Электронная почта" required>
+        <input type="password" id="reg-password" placeholder="Пароль" required>
         <button type="submit">Зарегистрироваться</button>
     </form>
     <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>

@@ -1,54 +1,32 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const registerForm = document.getElementById("register-form");
+  const user = localStorage.getItem("user");
+
+  // === Если пользователь не вошёл и не на login/register — перенаправляем ===
+  const authPages = ["login.html", "register.html"];
+  const isAuthPage = authPages.some(page => window.location.pathname.endsWith(page));
+
+  if (!user && !isAuthPage) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  // === Если вошёл и находится на login/register — на главную ===
+  if (user && isAuthPage) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  // === ЛОГИН ===
   const loginForm = document.getElementById("login-form");
-  const logoutLink = document.getElementById("logout-link");
-  const welcomeText = document.getElementById("welcome-text");
-
-
-  if (welcomeText) {
-    const loggedIn = localStorage.getItem("loggedIn");
-    const userEmail = localStorage.getItem("userEmail");
-
-    if (loggedIn !== "true") {
-      window.location.href = "login.html";
-    } else {
-      welcomeText.textContent = `Вы вошли как ${userEmail}`;
-    }
-  }
-
-
-  if (registerForm) {
-    registerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = document.getElementById("register-email").value.trim();
-      const password = document.getElementById("register-password").value.trim();
-
-      if (!email || !password) {
-        alert("Введите email и пароль");
-        return;
-      }
-
-
-      localStorage.setItem("userEmail", email);
-      localStorage.setItem("userPassword", password);
-      alert("Регистрация прошла успешно!");
-      window.location.href = "login.html";
-    });
-  }
-
-
   if (loginForm) {
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("login-email").value.trim();
       const password = document.getElementById("login-password").value.trim();
 
-      const savedEmail = localStorage.getItem("userEmail");
-      const savedPassword = localStorage.getItem("userPassword");
-
-      if (email === savedEmail && password === savedPassword) {
-        localStorage.setItem("loggedIn", "true");
-        alert("Вход выполнен!");
+      const savedUser = JSON.parse(localStorage.getItem("registeredUser"));
+      if (savedUser && savedUser.email === email && savedUser.password === password) {
+        localStorage.setItem("user", email);
         window.location.href = "index.html";
       } else {
         alert("Неверный email или пароль!");
@@ -56,12 +34,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // === РЕГИСТРАЦИЯ ===
+  const registerForm = document.getElementById("register-form");
+  if (registerForm) {
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("reg-email").value.trim();
+      const password = document.getElementById("reg-password").value.trim();
 
-  if (logoutLink) {
-    logoutLink.addEventListener("click", () => {
-      localStorage.removeItem("loggedIn");
-      alert("Вы вышли из системы");
+      if (!email || !password) {
+        alert("Введите email и пароль!");
+        return;
+      }
+
+      localStorage.setItem("registeredUser", JSON.stringify({ email, password }));
+      alert("Регистрация успешна! Теперь войдите.");
       window.location.href = "login.html";
     });
+  }
+
+  // === ВЫХОД ===
+  const logoutLink = document.getElementById("logout-link");
+  if (logoutLink) {
+    logoutLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    });
+  }
+
+  // === Приветствие на главной ===
+  const welcomeText = document.getElementById("welcome-text");
+  if (welcomeText && user) {
+    welcomeText.textContent = `Вы вошли как ${user}`;
   }
 });

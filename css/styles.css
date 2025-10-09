@@ -19,10 +19,6 @@ header {
   font-size: 20px;
 }
 
-nav {
-  margin-top: 10px;
-}
-
 nav a {
   text-decoration: none;
   color: black;
@@ -38,82 +34,28 @@ nav a.active {
   margin: 30px 0;
 }
 
-.hero h1 {
-  font-size: 24px;
+/* Страница входа / регистрации */
+.auth-container {
+  width: 300px;
+  margin: 100px auto;
+  text-align: center;
 }
 
-.cards {
-  display: flex;
-  gap: 20px;
+.auth-container input {
+  width: 90%;
+  padding: 8px;
+  margin: 8px 0;
 }
 
-.card {
-  border: 1px solid #ccc;
-  padding: 15px;
-  width: 45%;
+.auth-container button {
+  padding: 8px 15px;
+  background-color: blue;
+  color: white;
+  border: none;
+  cursor: pointer;
 }
 
-.card h2 {
-  font-size: 18px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 6px 10px;
-  border: 1px solid blue;
+.auth-container a {
   color: blue;
   text-decoration: none;
-}
-
-form {
-  margin-top: 30px;
-}
-
-input {
-  padding: 6px;
-  width: 250px;
-}
-
-button {
-  padding: 6px 12px;
-  background-color: blue;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: darkblue;
-}
-
-.container {
-  width: 80%;
-  margin: 0 auto;
-  text-align: center;
-  margin-top: 50px;
-}
-
-form {
-  display: inline-block;
-  text-align: left;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-input {
-  width: 250px;
-  padding: 8px;
-}
-
-button {
-  padding: 8px 16px;
-  background-color: blue;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: darkblue;
 }
